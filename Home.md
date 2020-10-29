@@ -1,2 +1,3 @@
+* [RDF Data Types](RDF-Data-Types)
+* [Multivalued Fields](Multivalued-Fields)
 
-[RDF Data Types](RDF-Data-Types)
