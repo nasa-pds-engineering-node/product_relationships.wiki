@@ -1,1 +1,2 @@
-Welcome to the product_relationships wiki!
+
+[RDF Data Types](RDF-Data-Types)
