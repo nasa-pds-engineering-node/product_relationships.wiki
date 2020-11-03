@@ -3,7 +3,20 @@
 [[images/versions.png]]
 
 ## Turtle
-The following record has to be updated every time new version of "urn:nasa:pds:context:investigation:mission.orex" label is released.
+Version "1.1" of "urn:nasa:pds:context:investigation:mission.orex" product:
+```
+<urn:nasa:pds:context:investigation:mission.orex::1.1>
+  <pds:lid> <urn:nasa:pds:context:investigation:mission.orex>;
+  <pds:vid> "1.1"^^xsd:float;
+  <pds:product_class> "Product_Context";
+  <pds:product_sub_class> "Investigation";
+  <pds:title> "Origins, Spectral Interpreation, Resource Identification, Security, Regolith Explorer (OSIRIS-REx) Mission";
+  <pds:name> "OSIRIS-REx";
+  <pds:type> "Mission";
+  <pds:start_date> "2016-09-08"^^xsd:date;
+  <pds:stop_date> "3000-01-01"^^xsd:date.
+```
+A link from mission LID to the latest LIDVID. This record has to be updated every time new version of "urn:nasa:pds:context:investigation:mission.orex" label is released.
 ```
 <urn:nasa:pds:context:investigation:mission.orex> 
   <registry:last_lidvid> <urn:nasa:pds:context:investigation:mission.orex::1.1>.
