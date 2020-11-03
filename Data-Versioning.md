@@ -16,7 +16,8 @@ Version "1.1" of "urn:nasa:pds:context:investigation:mission.orex" product:
   <pds:start_date> "2016-09-08"^^xsd:date;
   <pds:stop_date> "3000-01-01"^^xsd:date.
 ```
-A link from mission LID to the latest LIDVID. This record has to be updated every time new version of "urn:nasa:pds:context:investigation:mission.orex" label is released.
+#### Precomputed link to the latest LIDVID
+This record has to be updated every time new version of "urn:nasa:pds:context:investigation:mission.orex" label is released.
 ```
 <urn:nasa:pds:context:investigation:mission.orex> 
   <registry:last_lidvid> <urn:nasa:pds:context:investigation:mission.orex::1.1>.
@@ -55,9 +56,29 @@ WHERE {
   ?lidvid_ref <pds:name> ?ref_name.
 }
 ```
-### Results
+#### Results
 lidvid_ref|ref_sub_class|ref_type|ref_name
 |---|---|---|---|
 &lt;urn:nasa:pds:context:investigation:mission.orex::1.1&gt;|"Investigation"|"Mission"|"OSIRIS-REx"
 &lt;urn:nasa:pds:context:instrument_host:spacecraft.orex::1.1&gt;|"Instrument_Host"|"Spacecraft"|"OSIRIS-REx"
 &lt;urn:nasa:pds:context:target:asteroid.101955_bennu::1.1&gt;|"Target"|"Asteroid"|"Bennu"
+
+### 3. Get max version
+#### MAX Aggregate Function
+```
+SELECT 
+  (max(?vid) as ?max_vid)
+WHERE {
+  ?lidvid <pds:lid> <urn:nasa:pds:orex.spice:spice_kernels>.
+  ?lidvid <pds:vid> ?vid.
+}
+```
+#### Precomputed
+```
+SELECT 
+  ?vid
+WHERE {
+  <urn:nasa:pds:orex.spice:spice_kernels> <registry:last_lidvid> ?lidvid.
+  ?lidvid <pds:vid> ?vid.
+}
+```
