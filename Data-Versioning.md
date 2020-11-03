@@ -10,3 +10,13 @@ The following record has to be updated every time new version of "urn:nasa:pds:c
 ```
 
 ## Queries
+```
+SELECT 
+  *
+WHERE {
+  <urn:nasa:pds:orex.spice:spice_kernels::8.0> <pds:lid_ref> ?lid_ref.
+  ?lid_ref <registry:last_lidvid> ?lidvid_ref.
+  ?lidvid_ref <pds:type> ?ref_type.
+  ?lidvid_ref <pds:name> ?ref_name.
+}
+```
