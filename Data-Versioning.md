@@ -24,7 +24,25 @@ A link from mission LID to the latest LIDVID. This record has to be updated ever
 
 ## Queries
 
-### Get basic contextual information about collection "urn:nasa:pds:orex.spice:spice_kernels::8.0"
+### 1. Get last LIDVID of a LID reference
+```
+SELECT *
+WHERE {
+  <urn:nasa:pds:orex.spice:spice_kernels::8.0> <pds:lid_ref> ?lid_ref.
+  ?lid_ref <registry:last_lidvid> ?lidvid_ref.
+}
+```
+#### Another option we tried, with "is_last_version" flag.
+```
+SELECT *
+WHERE {
+  <urn:nasa:pds:orex.spice:spice_kernels::8.0> <pds:lid_ref> ?lid_ref.
+  ?lidvid_ref <pds:lid> ?lid_ref
+  ?lidvid_ref <registry:is_last_version> true.
+}
+```
+
+### 2. Get basic contextual information about collection "urn:nasa:pds:orex.spice:spice_kernels::8.0"
 ```
 SELECT 
   ?lidvid_ref ?ref_sub_class ?ref_type ?ref_name
