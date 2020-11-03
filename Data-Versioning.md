@@ -11,7 +11,7 @@ The following record has to be updated every time new version of "urn:nasa:pds:c
 
 ## Queries
 
-### Get basic contextual information about a collection "urn:nasa:pds:orex.spice:spice_kernels::8.0"
+### Get basic contextual information about collection "urn:nasa:pds:orex.spice:spice_kernels::8.0"
 ```
 SELECT 
   ?lidvid_ref ?ref_sub_class ?ref_type ?ref_name
@@ -24,3 +24,9 @@ WHERE {
   ?lidvid_ref <pds:name> ?ref_name.
 }
 ```
+### Results
+lidvid_ref|ref_sub_class|ref_type|ref_name
+|---|---|---|---|
+&lt;urn:nasa:pds:context:investigation:mission.orex::1.1&gt;|"Investigation"|"Mission"|"OSIRIS-REx"
+&lt;urn:nasa:pds:context:instrument_host:spacecraft.orex::1.1&gt;|"Instrument_Host"|"Spacecraft"|"OSIRIS-REx"
+&lt;urn:nasa:pds:context:target:asteroid.101955_bennu::1.1&gt;|"Target"|"Asteroid"|"Bennu"
