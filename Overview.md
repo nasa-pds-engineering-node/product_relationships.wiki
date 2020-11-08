@@ -11,14 +11,14 @@ Bennu is asteroid
 ```
 More complex example in Turtle format,
 ```
-<urn:nasa:pds:context:investigation:mission.orex> pds:type "Mission".
-<urn:nasa:pds:context:investigation:mission.orex> pds:name "OSIRIS-REx".
-<urn:nasa:pds:context:investigation:mission.orex> pds:start_date "2016-09-08"^^xsd:date.
-<urn:nasa:pds:context:investigation:mission.orex> pds:lid_ref <urn:nasa:pds:context:target:asteroid.101955_bennu>.
+<urn:nasa:pds:context:investigation:mission.orex::1.1> pds:type "Mission".
+<urn:nasa:pds:context:investigation:mission.orex::1.1> pds:name "OSIRIS-REx".
+<urn:nasa:pds:context:investigation:mission.orex::1.1> pds:start_date "2016-09-08"^^xsd:date.
+<urn:nasa:pds:context:investigation:mission.orex::1.1> pds:lid_ref <urn:nasa:pds:context:target:asteroid.101955_bennu>.
 ```
 The same example in compact Turtle format,
 ```
-<urn:nasa:pds:context:investigation:mission.orex> 
+<urn:nasa:pds:context:investigation:mission.orex::1.1> 
   pds:type "Mission";
   pds:name "OSIRIS-REx";
   pds:start_date "2016-09-08"^^xsd:date;
