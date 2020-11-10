@@ -7,4 +7,4 @@
 * [Data Versioning](Data-Versioning)
 
 ## Clients
-* [Python Client](Python-Client)
+* [Python SPARQL Client](Python-Client)
