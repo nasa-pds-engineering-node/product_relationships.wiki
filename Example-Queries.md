@@ -1,4 +1,5 @@
 ## Missions to Asteroids
+Reference type **"investigation_to_target"** doesn't provide enough granularity to run similar query in Elasticsearch.
 
 ### Query
 ```
