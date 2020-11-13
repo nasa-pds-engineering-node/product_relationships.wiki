@@ -11,6 +11,9 @@ Bennu is asteroid
 ```
 More complex example in Turtle format,
 ```
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX pds: <pds:>
+
 <urn:nasa:pds:context:investigation:mission.orex::1.1> pds:type "Mission".
 <urn:nasa:pds:context:investigation:mission.orex::1.1> pds:name "OSIRIS-REx".
 <urn:nasa:pds:context:investigation:mission.orex::1.1> pds:start_date "2016-09-08"^^xsd:date.
