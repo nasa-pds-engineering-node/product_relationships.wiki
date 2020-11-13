@@ -29,7 +29,7 @@ where {
 |"Origins, Spectral Interpreation, Resource Identification, Security, Regolith Explorer (OSIRIS-REx) Mission"|"101955 Bennu"|
 |"STARDUST"|"5535 Annefrank"|
 
-If "primary target" data is available can replace <pds:lid_ref> with <pds:primary_target_lid_ref>.
+If "primary target" data is available can replace &lt;pds:lid_ref&gt; with &lt;pds:primary_target_lid_ref&gt;.
 
 ## Digital Shape Kernels (DSK) in a Collection
 Reference type **"inventory_has_member_product"** doesn't allow to select only DSK kernels.
