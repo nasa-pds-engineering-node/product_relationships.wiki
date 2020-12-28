@@ -8,6 +8,7 @@
 
 ## Example Queries
 * [PDS Product Relationships](Example-Queries)
+* [Demo](Demo-Queries)
 
 ## Clients
 * [Python SPARQL Client](Python-Client)
