@@ -7,7 +7,7 @@
 * [Data Versioning](Data-Versioning)
 
 ## Example Queries
-* [PDS Product Relationships](Example-Queries)
+* [Product Relationships](Relationship-Queries)
 * [Demo](Demo-Queries)
 
 ## Clients
