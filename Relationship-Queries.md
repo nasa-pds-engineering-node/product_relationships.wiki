@@ -57,6 +57,19 @@ where {
 |<urn:nasa:pds:kaguya_grs_spectra:document::1.0>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Document Collection"|"document"|
 
 ## Find the bundle for a specific collection from the collection LIDVID
+#### Query
+```
+select ?bid ?title
+where {
+  ?bid <pds:lid_ref> <urn:nasa:pds:kaguya_grs_spectra:data_spectra>.
+  ?bid <pds:title> ?title.
+  ?bid <pds:product_class> "product_bundle".
+}
+```
+#### Results
+|bid|title|
+|---|---|
+|<urn:nasa:pds:kaguya_grs_spectra::1.1>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Bundle"|
 
 ## Find the products referenced by a product from the product LIDVID
 
