@@ -19,6 +19,24 @@ where {
 ## Find the products that belong to a bundle using the bundle LIDVID
     
 ## Find the collections that belong to a bundle from the bundle LIDVID
+#### Query
+```
+select ?cid ?title ?type
+where {
+  <urn:nasa:pds:kaguya_grs_spectra::1.1> <pds:lid_ref> ?clid.
+  ?cid <pds:lid> ?clid.
+  ?cid <pds:product_class> "product_collection".
+  ?cid <pds:title> ?title.
+  ?cid <pds:type> ?type.
+}
+```
+#### Results
+
+<urn:nasa:pds:kaguya_grs_spectra:context::1.0>  "Kaguya Gamma-Ray Spectrometer Context Product Collection"  "context"
+<urn:nasa:pds:kaguya_grs_spectra:data_ephemerides::1.0>  "Kaguya Gamma-Ray Spectrometer Ephemerides, Pointing and Geometry Collection"  "data"
+<urn:nasa:pds:kaguya_grs_spectra:data_spectra::1.0>  "Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"  "data"
+<urn:nasa:pds:kaguya_grs_spectra:document::1.0>  "Kaguya Gamma-Ray Spectrometer Corrected Spectra Document Collection"  "document"
+
 
 ## Find the bundle for a specific collection from the collection LIDVID
 
