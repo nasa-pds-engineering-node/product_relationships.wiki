@@ -3,14 +3,14 @@
 ```
 select *
 where {
-  ?colid <pds:lidvid_ref> <urn:nasa:pds:kaguya_grs_spectra:data_spectra:kgrs_calibrated_spectra_per2::1.0>.
-  ?colid <pds:title> ?title.
+  ?cid <pds:lidvid_ref> <urn:nasa:pds:kaguya_grs_spectra:data_spectra:kgrs_calibrated_spectra_per2::1.0>.
+  ?cid <pds:title> ?title.
 }
 ```
 #### Results
-```
-<urn:nasa:pds:kaguya_grs_spectra:data_spectra::1.0>  "Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"
-```
+|cid|title|
+|---|---|
+|<urn:nasa:pds:kaguya_grs_spectra:data_spectra::1.0>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"|
 
 ## Find the bundle for a particular product using the product LIDVID
 
@@ -31,12 +31,12 @@ where {
 }
 ```
 #### Results
-
-<urn:nasa:pds:kaguya_grs_spectra:context::1.0>  "Kaguya Gamma-Ray Spectrometer Context Product Collection"  "context"
-<urn:nasa:pds:kaguya_grs_spectra:data_ephemerides::1.0>  "Kaguya Gamma-Ray Spectrometer Ephemerides, Pointing and Geometry Collection"  "data"
-<urn:nasa:pds:kaguya_grs_spectra:data_spectra::1.0>  "Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"  "data"
-<urn:nasa:pds:kaguya_grs_spectra:document::1.0>  "Kaguya Gamma-Ray Spectrometer Corrected Spectra Document Collection"  "document"
-
+|cid|title|type|
+|---|---|---|
+|<urn:nasa:pds:kaguya_grs_spectra:context::1.0>|"Kaguya Gamma-Ray Spectrometer Context Product Collection"|"context"|
+|<urn:nasa:pds:kaguya_grs_spectra:data_ephemerides::1.0>|"Kaguya Gamma-Ray Spectrometer Ephemerides, Pointing and Geometry Collection"|"data"|
+|<urn:nasa:pds:kaguya_grs_spectra:data_spectra::1.0>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"|"data"|
+|<urn:nasa:pds:kaguya_grs_spectra:document::1.0>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Document Collection"|"document"|
 
 ## Find the bundle for a specific collection from the collection LIDVID
 
