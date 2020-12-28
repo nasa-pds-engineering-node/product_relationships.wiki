@@ -1,10 +1,11 @@
 ## Find the collection for a particular product using the product LIDVID
 #### Query
 ```
-select *
+select ?cid ?title
 where {
   ?cid <pds:lidvid_ref> <urn:nasa:pds:kaguya_grs_spectra:data_spectra:kgrs_calibrated_spectra_per2::1.0>.
   ?cid <pds:title> ?title.
+  ?cid <pds:product_class> "product_collection".
 }
 ```
 #### Results
@@ -13,6 +14,23 @@ where {
 |<urn:nasa:pds:kaguya_grs_spectra:data_spectra::1.0>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"|
 
 ## Find the bundle for a particular product using the product LIDVID
+#### Query
+```
+select ?bid ?title
+where {
+  ?bid <pds:product_class> "product_bundle".
+  ?bid <pds:title> ?title.
+  ?bid <pds:lid_ref> ?clid.
+  ?cid <pds:lid> ?clid.
+  ?cid <pds:product_class> "product_collection".
+  ?cid <pds:lidvid_ref> <urn:nasa:pds:kaguya_grs_spectra:data_spectra:kgrs_calibrated_spectra_per2::1.0>.
+}
+```
+#### Results
+|bid|title|
+|---|---|
+|<urn:nasa:pds:kaguya_grs_spectra::1.1>|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Bundle"|
+
 
 ## Find the products that belong to a collection using the collection LIDVID
 
