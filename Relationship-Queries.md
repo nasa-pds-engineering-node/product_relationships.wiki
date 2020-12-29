@@ -57,8 +57,31 @@ where {
 
 
 ## 4. Find the products that belong to a bundle using the bundle LIDVID
+#### Query
+```
+PREFIX kag: <urn:nasa:pds:kaguya_grs_spectra:>
 
-    
+select ?rid ?title ?class
+where {
+  <urn:nasa:pds:kaguya_grs_spectra::1.1> <pds:lid_ref> ?clid.
+  ?cid <pds:lid> ?clid.
+  ?cid <pds:product_class> "product_collection".
+  ?cid <pds:lidvid_ref> ?rid.
+  ?rid <pds:product_class> ?class.
+  ?rid <pds:title> ?title.
+}
+```
+#### Results
+|rid|title|class|
+|---|---|---|
+|kag:data_ephemerides:kgrs_ephemerides::1.0|"Kaguya Gamma-Ray Spectrometer Corrected Spectra"|"product_observational"|
+|kag:data_spectra:kgrs_calibrated_spectra_per1::1.0|"Kaguya Gamma-Ray Spectrometer Corrected Spectra"|"product_observational"|
+|kag:data_spectra:kgrs_calibrated_spectra_per2::1.0"|"Kaguya Gamma-Ray Spectrometer Corrected Spectra"|"product_observational"|
+|kag:data_spectra:kgrs_calibrated_spectra_per3::1.0|"Kaguya Gamma-Ray Spectrometer Corrected Spectra"|"product_observational"|
+|kag:document:kgrs_calibrated_spectra::1.0|"Kaguya Gamma-Ray Spectrometer (KGRS): Calibrated Spectra Data Processing"|"product_document"|
+|kag:document:kgrs_ephemerides_doc::1.0|"Kaguya Gamma-Ray Spectrometer Ephemerides, Pointing and Geometry Data"|"product_document"|
+
+
 ## 5. Find the collections that belong to a bundle from the bundle LIDVID
 #### Query
 ```
