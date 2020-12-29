@@ -99,6 +99,23 @@ where {
 
 
 ## 7. Find the products referenced by a product from the product LIDVID
+#### Query
+```
+PREFIX kag: <urn:nasa:pds:kaguya_grs_spectra:>
+
+select ?rid ?title ?class
+where {
+  <urn:nasa:pds:kaguya_grs_spectra:data_spectra:kgrs_calibrated_spectra_per2::1.0> <pds:lid_ref> ?rlid.
+  ?rid <pds:lid> ?rlid.
+  ?rid <pds:product_class> ?class.
+  ?rid <pds:title> ?title.
+  filter( ?class != "product_context")
+}
+```
+#### Results
+|rid|title|class|
+|---|---|---|
+|kag:document:kgrs_calibrated_spectra::1.0|"Kaguya Gamma-Ray Spectrometer (KGRS): Calibrated Spectra Data Processing"|"product_document"|
 
 
 ## 8. Find the context products referenced by a product from LIDVID
