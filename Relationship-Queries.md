@@ -1,4 +1,4 @@
-## Find the collection for a particular product using the product LIDVID
+## 1. Find the collection for a particular product using the product LIDVID
 #### Query
 ```
 PREFIX kag: <urn:nasa:pds:kaguya_grs_spectra:>
@@ -16,7 +16,7 @@ where {
 |kag:data_spectra::1.0|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Collection"|
 
 
-## Find the bundle for a particular product using the product LIDVID
+## 2. Find the bundle for a particular product using the product LIDVID
 #### Query
 ```
 select ?bid ?title
@@ -35,7 +35,7 @@ where {
 |urn:nasa:pds:kaguya_grs_spectra::1.1|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Bundle"|
 
 
-## Find the products that belong to a collection using the collection LIDVID
+## 3. Find the products that belong to a collection using the collection LIDVID
 #### Query
 ```
 PREFIX kag: <urn:nasa:pds:kaguya_grs_spectra:>
@@ -56,10 +56,10 @@ where {
 |kag:data_spectra:kgrs_calibrated_spectra_per3::1.0|"Kaguya Gamma-Ray Spectrometer Corrected Spectra"|"product_observational"|
 
 
-## Find the products that belong to a bundle using the bundle LIDVID
+## 4. Find the products that belong to a bundle using the bundle LIDVID
 
     
-## Find the collections that belong to a bundle from the bundle LIDVID
+## 5. Find the collections that belong to a bundle from the bundle LIDVID
 #### Query
 ```
 PREFIX kag: <urn:nasa:pds:kaguya_grs_spectra:>
@@ -82,7 +82,7 @@ where {
 |kag:document::1.0|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Document Collection"|"document"|
 
 
-## Find the bundle for a specific collection from the collection LIDVID
+## 6. Find the bundle for a specific collection from the collection LIDVID
 #### Query
 ```
 select ?bid ?title
@@ -98,8 +98,27 @@ where {
 |urn:nasa:pds:kaguya_grs_spectra::1.1|"Kaguya Gamma-Ray Spectrometer Corrected Spectra Bundle"|
 
 
-## Find the products referenced by a product from the product LIDVID
+## 7. Find the products referenced by a product from the product LIDVID
 
 
-## Find the context products referenced by a product (incl bundle and collection) from LIDVID
+## 8. Find the context products referenced by a product from LIDVID
+#### Query
+```
+PREFIX ctx: <urn:nasa:pds:context:>
 
+select ?rid ?title ?class
+where {
+  <urn:nasa:pds:kaguya_grs_spectra:data_spectra:kgrs_calibrated_spectra_per2::1.0> <pds:lid_ref> ?rlid.
+  ?rid <pds:lid> ?rlid.
+  ?rid <pds:product_class> "product_context".
+  ?rid <pds:title> ?title.
+  ?rid <pds:context_class> ?class.
+}
+```
+#### Results
+|rid|title|class|
+|---|---|---|
+|ctx:instrument:kaguya.grs::1.0|The Gamma Ray Spectrometer (GRS) on the Kaguya spacecraft|instrument|
+|ctx:instrument_host:spacecraft.kaguya::1.0|Kaguya Spacecraft|instrument_host|
+|ctx:investigation:mission.kaguya::1.0|Kaguya Mission|investigation|
+|ctx:target:satellite.earth.moon::1.1|"Moon|target|
